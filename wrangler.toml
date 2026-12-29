@@ -1,0 +1,21 @@
+name = "wanees"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+  database_name = "wanees-pwa"
+  database_id = "4020b9a5-2dd4-425e-b2b1-a2c8c3ca3b58"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "CONFIG"
+  id = "6f8edadefb1c4ba9850e00a9d88d3b05"
+
+[triggers]
+crons = ["*/5 * * * *", "0 * * * *"]
